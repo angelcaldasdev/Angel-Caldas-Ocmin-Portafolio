@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1a">
 
     <meta name="description"
         content="Portafolio personal de Ángel Caldas Ocmin, desarrollador Full Stack">
@@ -22,52 +23,33 @@
     <!-- CSS personalizado -->
     <link rel="stylesheet" href="style.css">
 
-    <style>
-        .navbar-nav .nav-link {
-            font-size: 1.05rem !important;
-            font-weight: 600 !important;
-            letter-spacing: 0.5px;
-        }
-
-        .cati-img-fit {
-            height: 360px;
-            width: 100%;
-            object-fit: cover;
-            object-position: center 35%;
-            border-radius: 10px;
-        }
-
-        .window-header-centered {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .window-header-centered span {
-            margin-right: 0 !important;
-        }
-    </style>
+    <!-- Si el navegador no ejecuta JavaScript, el contenido se muestra igual -->
+    <noscript>
+        <style>
+            .reveal { opacity: 1; transform: none; }
+        </style>
+    </noscript>
 </head>
 
 <body>
 
-    <!-- NAVBAR CON BOTÓN DE DESCARGAR CV A LA DERECHA -->
+    <!-- Barra de progreso de lectura -->
+    <div class="barra-progreso" id="barraProgreso"></div>
+
+    <!-- NAVBAR -->
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="barraNavegacion">
             <div class="container">
 
                 <a class="navbar-brand fw-bold" href="#inicio">
                     ARCODEV<span>.</span>
                 </a>
 
-              <!-- Contenedor derecho en móvil (botones CV + Toggler) -->
-                <div class="d-flex align-items-center gap-1 d-lg-none">
-                    <a href="pdf/cv-angel-caldas.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline-custom btn-sm py-1 px-2" style="font-size: 0.78rem;">
+                <!-- Contenedor derecho en móvil (botón CV + menú) -->
+                <div class="d-flex align-items-center gap-2 d-lg-none">
+                    <a href="pdf/cv-angel-caldas.pdf" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-outline-custom btn-sm py-1 px-3" style="font-size: 0.85rem;">
                         Ver CV
-                    </a>
-                    <a href="pdf/cv-angel-caldas.pdf" download="CV-Angel-Caldas-Ocmin.pdf" class="btn btn-primary-custom btn-sm py-1 px-2" style="font-size: 0.78rem;">
-                        ⬇️
                     </a>
                     <button class="navbar-toggler" type="button"
                         id="menuButton"
@@ -89,6 +71,10 @@
                         </li>
 
                         <li class="nav-item">
+                            <a class="nav-link" href="#galeria">Galería</a>
+                        </li>
+
+                        <li class="nav-item">
                             <a class="nav-link" href="#tecnologias">Tecnologías</a>
                         </li>
 
@@ -100,13 +86,11 @@
                             <a class="nav-link" href="#contacto">Contacto</a>
                         </li>
 
-                        <!-- Botones Ver y Descargar CV para Escritorio -->
-                        <li class="nav-item ms-lg-3 d-none d-lg-flex align-items-center gap-2">
-                            <a href="pdf/cv-angel-caldas.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline-custom py-2 px-3" style="font-size: 0.88rem;">
+                        <!-- Botón Ver CV para escritorio -->
+                        <li class="nav-item ms-lg-3 d-none d-lg-flex align-items-center">
+                            <a href="pdf/cv-angel-caldas.pdf" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-outline-custom py-2 px-4" style="font-size: 0.92rem;">
                                 Ver CV 📄
-                            </a>
-                            <a href="pdf/cv-angel-caldas.pdf" download="CV-Angel-Caldas-Ocmin.pdf" class="btn btn-primary-custom py-2 px-3" style="font-size: 0.88rem;">
-                                Descargar ⬇️
                             </a>
                         </li>
 
@@ -180,13 +164,13 @@
         <!-- SOBRE MI -->
         <section id="sobre-mi" class="section-padding">
             <div class="container">
-                <div class="section-heading">
+                <div class="section-heading reveal">
                     <span>CONÓCEME</span>
                     <h2>Sobre mí</h2>
                 </div>
 
                 <div class="row align-items-center">
-                    <div class="col-lg-5 mb-4 mb-lg-0">
+                    <div class="col-lg-5 mb-4 mb-lg-0 reveal">
                         <div class="hero-card">
                             <div class="code-window">
                                 <div class="window-header window-header-centered">
@@ -204,7 +188,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-7">
+                    <div class="col-lg-7 reveal" style="--retraso: 0.15s;">
                         <p class="about-text">
                             Soy estudiante de la carrera de Ingeniería de Sistemas Computacionales en la
                             <strong>Universidad Privada del Norte (UPN)</strong>, enfocado en consolidar un perfil técnico
@@ -225,18 +209,64 @@
             </div>
         </section>
 
-        <!-- TECNOLOGIAS -->
-        <section id="tecnologias" class="section-padding section-dark">
+        <!-- GALERIA -->
+        <section id="galeria" class="section-padding section-dark">
             <div class="container">
-                <div class="section-heading">
+                <div class="section-heading reveal">
+                    <span>MI CAMINO</span>
+                    <h2>Galería</h2>
+                    <p>Momentos de mi formación, reconocimientos y trabajo. Haz clic en una imagen para verla en grande.</p>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6 col-lg-4 reveal">
+                        <figure class="galeria-item" tabindex="0" role="button" aria-label="Ampliar imagen: Bloque de Ingeniería de Sistemas">
+                            <img src="img/bloque-ing-sistemas.jpeg" alt="Bloque de Ingeniería de Sistemas - UPN" loading="lazy">
+                            <figcaption>
+                                Bloque de Ingeniería de Sistemas
+                                <small>UPN</small>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 reveal" style="--retraso: 0.15s;">
+                        <figure class="galeria-item" tabindex="0" role="button" aria-label="Ampliar imagen: Aprendiendo y construyendo">
+                            <img src="img/casco-puesto.jpg" alt="Ángel Caldas con casco puesto" loading="lazy">
+                            <figcaption>
+                                Aprendiendo y construyendo
+                                <small>Del código a la práctica</small>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 reveal" style="--retraso: 0.3s;">
+                        <figure class="galeria-item" tabindex="0" role="button" aria-label="Ampliar imagen: Reconocimiento a la innovación">
+                            <img src="img/innovacion-reconocimiento.jpeg" alt="Reconocimiento por innovación - UPN" loading="lazy">
+                            <figcaption>
+                                Reconocimiento a la innovación
+                                <small>UPN</small>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TECNOLOGIAS -->
+        <section id="tecnologias" class="section-padding">
+            <div class="container">
+                <div class="section-heading reveal">
                     <span>HERRAMIENTAS</span>
                     <h2>Tecnologías</h2>
                     <p>Mi stack tecnológico y herramientas de aprendizaje.</p>
                 </div>
 
                 <div class="row g-4">
+
                     <!-- Java -->
-                    <div class="col-6 col-md-4 col-lg-3">
+                    <div class="col-6 col-md-4 col-lg-3 reveal">
                         <div class="tech-card">
                             <div class="tech-icon">
                                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
@@ -247,8 +277,9 @@
                             </div>
                         </div>
                     </div>
+
                     <!-- Spring Boot -->
-                    <div class="col-6 col-md-4 col-lg-3">
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.07s;">
                         <div class="tech-card">
                             <div class="tech-icon">
                                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot">
@@ -259,11 +290,12 @@
                             </div>
                         </div>
                     </div>
+
                     <!-- Angular -->
-                    <div class="col-6 col-md-4 col-lg-3">
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.14s;">
                         <div class="tech-card">
                             <div class="tech-icon">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="Angular">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg" alt="Angular">
                             </div>
                             <div class="tech-info">
                                 <h3>Angular</h3>
@@ -271,8 +303,9 @@
                             </div>
                         </div>
                     </div>
+
                     <!-- TypeScript -->
-                    <div class="col-6 col-md-4 col-lg-3">
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.21s;">
                         <div class="tech-card">
                             <div class="tech-icon">
                                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript">
@@ -283,8 +316,9 @@
                             </div>
                         </div>
                     </div>
+
                     <!-- JavaScript -->
-                    <div class="col-6 col-md-4 col-lg-3">
+                    <div class="col-6 col-md-4 col-lg-3 reveal">
                         <div class="tech-card">
                             <div class="tech-icon">
                                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
@@ -295,8 +329,9 @@
                             </div>
                         </div>
                     </div>
+
                     <!-- Python -->
-                    <div class="col-6 col-md-4 col-lg-3">
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.07s;">
                         <div class="tech-card">
                             <div class="tech-icon">
                                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
@@ -307,8 +342,9 @@
                             </div>
                         </div>
                     </div>
+
                     <!-- Node.js -->
-                    <div class="col-6 col-md-4 col-lg-3">
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.14s;">
                         <div class="tech-card">
                             <div class="tech-icon">
                                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js">
@@ -319,11 +355,12 @@
                             </div>
                         </div>
                     </div>
+
                     <!-- Express -->
-                    <div class="col-6 col-md-4 col-lg-3">
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.21s;">
                         <div class="tech-card">
                             <div class="tech-icon">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express">
+                                <img class="icono-invertir" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express">
                             </div>
                             <div class="tech-info">
                                 <h3>Express</h3>
@@ -331,8 +368,9 @@
                             </div>
                         </div>
                     </div>
+
                     <!-- PostgreSQL -->
-                    <div class="col-6 col-md-4 col-lg-3">
+                    <div class="col-6 col-md-4 col-lg-3 reveal">
                         <div class="tech-card">
                             <div class="tech-icon">
                                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL">
@@ -343,32 +381,22 @@
                             </div>
                         </div>
                     </div>
-                    <!-- HTML5 -->
-                    <div class="col-6 col-md-4 col-lg-3">
+
+                    <!-- MySQL -->
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.07s;">
                         <div class="tech-card">
                             <div class="tech-icon">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
                             </div>
                             <div class="tech-info">
-                                <h3>HTML5</h3>
-                                <p>Estructura web</p>
+                                <h3>MySQL</h3>
+                                <p>Bases de datos</p>
                             </div>
                         </div>
                     </div>
-                    <!-- CSS3 -->
-                    <div class="col-6 col-md-4 col-lg-3">
-                        <div class="tech-card">
-                            <div class="tech-icon">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
-                            </div>
-                            <div class="tech-info">
-                                <h3>CSS3</h3>
-                                <p>Diseño web</p>
-                            </div>
-                        </div>
-                    </div>
+
                     <!-- Oracle -->
-                    <div class="col-6 col-md-4 col-lg-3">
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.14s;">
                         <div class="tech-card">
                             <div class="tech-icon">
                                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="Oracle">
@@ -379,31 +407,139 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- HTML5 -->
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.21s;">
+                        <div class="tech-card">
+                            <div class="tech-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                            </div>
+                            <div class="tech-info">
+                                <h3>HTML5</h3>
+                                <p>Estructura web</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CSS3 -->
+                    <div class="col-6 col-md-4 col-lg-3 reveal">
+                        <div class="tech-card">
+                            <div class="tech-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+                            </div>
+                            <div class="tech-info">
+                                <h3>CSS3</h3>
+                                <p>Diseño web</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bootstrap -->
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.07s;">
+                        <div class="tech-card">
+                            <div class="tech-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap">
+                            </div>
+                            <div class="tech-info">
+                                <h3>Bootstrap</h3>
+                                <p>Diseño responsive</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Git -->
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.14s;">
+                        <div class="tech-card">
+                            <div class="tech-icon">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+                            </div>
+                            <div class="tech-info">
+                                <h3>Git</h3>
+                                <p>Control de versiones</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GitHub -->
+                    <div class="col-6 col-md-4 col-lg-3 reveal" style="--retraso: 0.21s;">
+                        <div class="tech-card">
+                            <div class="tech-icon">
+                                <img class="icono-invertir" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub">
+                            </div>
+                            <div class="tech-info">
+                                <h3>GitHub</h3>
+                                <p>Repositorios y Pages</p>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
 
         <!-- PROYECTOS -->
-        <section id="proyectos" class="section-padding">
+        <section id="proyectos" class="section-padding section-dark">
             <div class="container">
-                <div class="section-heading">
+                <div class="section-heading reveal">
                     <span>EXPERIENCIA PRÁCTICA</span>
                     <h2>Mis proyectos</h2>
                     <p>Proyectos destacados con arquitectura Full Stack, bases de datos en la nube y despliegue real.</p>
                 </div>
 
                 <div class="row justify-content-center g-4">
-                    <!-- PROYECTO 01: MISHA LA GATA VIRAL -->
-                    <div class="col-md-10 col-lg-8">
+
+                    <!-- PROYECTO 01: CARPIFINANZAS -->
+                    <div class="col-md-10 col-lg-8 reveal">
                         <article class="project-card">
-                            <div class="project-video-box mb-4 text-center">
-                                <video autoplay muted loop playsinline class="img-fluid rounded shadow" style="max-height: 350px; width: 100%; object-fit: cover;">
-                                    <source src="img/misha.mp4" type="video/mp4">
+                            <div class="project-media mb-4">
+                                <video muted loop playsinline controls preload="metadata" data-reproducir-al-ver>
+                                    <source src="img/carpifinanzas-demo.mp4" type="video/mp4">
                                     Tu navegador no soporta la reproducción de videos.
                                 </video>
                             </div>
 
                             <div class="project-number">01</div>
+                            <h3>CarpiFinanzas — Asistente de Finanzas Personales</h3>
+                            <p>
+                                Chatbot en Telegram que permite registrar gastos cotidianos escribiendo mensajes naturales y los
+                                clasifica automáticamente en categorías gracias a inteligencia artificial. Pensado para tener
+                                el control del dinero de forma simple, directamente desde el celular.
+                            </p>
+                            <p>
+                                <strong>Arquitectura y despliegue:</strong> Backend en <strong>Java con Spring Boot y Spring AI</strong>,
+                                modelo de IA a través de <strong>Groq</strong>, persistencia en <strong>PostgreSQL (Neon)</strong>
+                                y despliegue en la nube con <strong>Render</strong>.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>Java</span>
+                                <span>Spring Boot</span>
+                                <span>Spring AI</span>
+                                <span>Groq</span>
+                                <span>PostgreSQL / Neon</span>
+                                <span>Telegram Bot</span>
+                                <span>Render</span>
+                            </div>
+
+                            <div class="mt-3">
+                                <a href="https://github.com/angelcaldasdev/CarpiFinanzas" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    Ver repositorio en GitHub →
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- PROYECTO 02: MISHA LA GATA VIRAL -->
+                    <div class="col-md-10 col-lg-8 reveal">
+                        <article class="project-card">
+                            <div class="project-media mb-4">
+                                <video autoplay muted loop playsinline preload="metadata" data-reproducir-al-ver>
+                                    <source src="img/misha.mp4" type="video/mp4">
+                                    Tu navegador no soporta la reproducción de videos.
+                                </video>
+                            </div>
+
+                            <div class="project-number">02</div>
                             <h3>Misha la Gata Viral</h3>
                             <p>
                                 Aplicación web completa concebida como ejercicio práctico y escalada a un entorno de producción real.
@@ -434,17 +570,17 @@
                         </article>
                     </div>
 
-                    <!-- PROYECTO 02: ECOKIT UNIVERSITARIO -->
-                    <div class="col-md-10 col-lg-8">
+                    <!-- PROYECTO 03: ECOKIT UNIVERSITARIO -->
+                    <div class="col-md-10 col-lg-8 reveal">
                         <article class="project-card">
-                            <div class="project-video-box mb-4 text-center">
-                                <video autoplay muted loop playsinline class="img-fluid rounded shadow" style="max-height: 350px; width: 100%; object-fit: cover;">
+                            <div class="project-media mb-4">
+                                <video autoplay muted loop playsinline preload="metadata" data-reproducir-al-ver>
                                     <source src="img/ecokit.mp4" type="video/mp4">
                                     Tu navegador no soporta la reproducción de videos.
                                 </video>
                             </div>
 
-                            <div class="project-number">02</div>
+                            <div class="project-number">03</div>
                             <h3>EcoKit Universitario</h3>
                             <p>
                                 Proyecto universitario enfocado en la sostenibilidad: una propuesta web para transformar el campus
@@ -476,17 +612,16 @@
                         </article>
                     </div>
 
-                    <!-- PROYECTO 03: AGENDA AIRBNB -->
-                    <div class="col-md-10 col-lg-8">
+                    <!-- PROYECTO 04: AGENDA AIRBNB -->
+                    <div class="col-md-10 col-lg-8 reveal">
                         <article class="project-card">
-                            <div class="project-video-box mb-4 text-center">
+                            <div class="project-media mb-4">
                                 <img src="img/interfaz-moderna-inicio.png"
                                      alt="Interfaz de AgendaAirBNB - Sistema de Reservas en Java"
-                                     class="img-fluid rounded shadow"
-                                     style="max-height: 350px; width: 100%; object-fit: cover;">
+                                     loading="lazy">
                             </div>
 
-                            <div class="project-number">03</div>
+                            <div class="project-number">04</div>
                             <h3>AgendaAirBNB — Sistema de Reservas</h3>
                             <p>
                                 Sistema integral de gestión de reservas hoteleras desarrollado en Java. Permite administrar el
@@ -517,17 +652,16 @@
                         </article>
                     </div>
 
-                    <!-- PROYECTO 04: SISTEMA ESSALUD -->
-                    <div class="col-md-10 col-lg-8">
+                    <!-- PROYECTO 05: SISTEMA ESSALUD -->
+                    <div class="col-md-10 col-lg-8 reveal">
                         <article class="project-card">
-                            <div class="project-video-box mb-4 text-center">
+                            <div class="project-media mb-4">
                                 <img src="img/sistema-essalud.png"
                                      alt="Interfaz de SistemaEsSalud - Gestión Médica en Java"
-                                     class="img-fluid rounded shadow"
-                                     style="max-height: 350px; width: 100%; object-fit: cover;">
+                                     loading="lazy">
                             </div>
 
-                            <div class="project-number">04</div>
+                            <div class="project-number">05</div>
                             <h3>SistemaEsSalud — Gestión Médica</h3>
                             <p>
                                 Aplicación de escritorio orientada a la administración hospitalaria, diseñada para gestionar el
@@ -556,14 +690,15 @@
                             </div>
                         </article>
                     </div>
+
                 </div>
             </div>
         </section>
 
-        <!-- CONTACTO CON ENLACES A LINKEDIN, GITHUB Y CORREO -->
-        <section id="contacto" class="section-padding section-dark">
+        <!-- CONTACTO -->
+        <section id="contacto" class="section-padding">
             <div class="container text-center">
-                <div class="section-heading">
+                <div class="section-heading reveal">
                     <span>HABLEMOS</span>
                     <h2>Construyamos algo juntos</h2>
                     <p>
@@ -572,24 +707,32 @@
                     </p>
                 </div>
 
-                <div class="contact-links">
+                <div class="contact-links reveal" style="--retraso: 0.15s;">
+
+                    <!-- GitHub -->
                     <a href="https://github.com/angelcaldasdev"
-                        target="_blank" rel="noopener noreferrer">
-                        GitHub 💻
+                        target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                        GitHub
                     </a>
 
-                    <a href="https://www.linkedin.com/in/angel-rafael-caldas-ocmín-930b1a151"
-                        target="_blank" rel="noopener noreferrer">
-                        LinkedIn 🔗
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/angel-rafael-caldas-ocm%C3%ADn-930b1a151"
+                        target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        LinkedIn
                     </a>
 
+                    <!-- Correo -->
                     <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=acaldaso05@gmail.com&amp;su=Contacto%20desde%20tu%20portafolio"
-                        target="_blank" rel="noopener noreferrer">
-                        Correo ✉️
+                        target="_blank" rel="noopener noreferrer" aria-label="Correo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+                        Correo
                     </a>
+
                 </div>
 
-                <p class="mt-4 text-secondary">
+                <p class="mt-4 contact-correo reveal" style="--retraso: 0.3s;">
                     También puedes escribirme a: <strong>acaldaso05@gmail.com</strong>
                 </p>
 
@@ -609,8 +752,20 @@
         </div>
     </footer>
 
+    <!-- Visor de imágenes de la galería -->
+    <div class="visor" id="visorImagen" aria-hidden="true">
+        <button class="visor-cerrar" id="visorCerrar" aria-label="Cerrar imagen">✕</button>
+        <figure>
+            <img src="" alt="" id="visorFoto">
+            <figcaption id="visorTexto"></figcaption>
+        </figure>
+    </div>
+
+    <!-- Botón volver arriba -->
+    <button class="btn-subir" id="botonSubir" aria-label="Volver arriba">↑</button>
+
     <!-- JAVASCRIPT -->
-    <script src="js/funciones.js"></script>
+    <script src="funciones.js"></script>
 
 </body>
 
