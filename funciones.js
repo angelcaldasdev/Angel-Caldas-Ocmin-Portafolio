@@ -42,19 +42,28 @@ if (currentYear) {
 // ==================================
 // BARRA DE PROGRESO, NAVBAR COMPACTA
 // Y BOTÓN "VOLVER ARRIBA"
+// (optimizado: 1 actualización por frame y sin leer el layout en cada scroll)
 // ==================================
 
 const barraProgreso = document.getElementById("barraProgreso");
 const barraNavegacion = document.getElementById("barraNavegacion");
 const botonSubir = document.getElementById("botonSubir");
 
+let alturaTotal = 0;
+let esperandoFrame = false;
+
+function medirAltura() {
+    alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
+}
+
 function actualizarScroll() {
+    esperandoFrame = false;
     const posicionActual = window.scrollY;
-    const alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
-    const porcentajeLeido = alturaTotal > 0 ? (posicionActual / alturaTotal) * 100 : 0;
+    const porcentajeLeido = alturaTotal > 0 ? posicionActual / alturaTotal : 0;
 
     if (barraProgreso) {
-        barraProgreso.style.width = porcentajeLeido + "%";
+        // Se usa transform (más fluido que animar el ancho)
+        barraProgreso.style.transform = "scaleX(" + Math.min(Math.max(porcentajeLeido, 0), 1) + ")";
     }
 
     if (barraNavegacion) {
@@ -66,8 +75,28 @@ function actualizarScroll() {
     }
 }
 
-window.addEventListener("scroll", actualizarScroll, { passive: true });
+window.addEventListener("scroll", function () {
+    if (!esperandoFrame) {
+        esperandoFrame = true;
+        requestAnimationFrame(actualizarScroll);
+    }
+}, { passive: true });
+
+medirAltura();
 actualizarScroll();
+
+// La altura de la página cambia cuando cargan imágenes o videos
+window.addEventListener("resize", function () {
+    medirAltura();
+    actualizarScroll();
+});
+
+if ("ResizeObserver" in window) {
+    new ResizeObserver(function () {
+        medirAltura();
+        actualizarScroll();
+    }).observe(document.body);
+}
 
 if (botonSubir) {
     botonSubir.addEventListener("click", function () {
@@ -127,17 +156,32 @@ if ("IntersectionObserver" in window) {
 
 // ==================================
 // LUZ QUE SIGUE AL CURSOR EN TARJETAS
+// (solo con mouse, 1 actualización por frame y solo en las
+// tarjetas de tecnologías; las de proyectos llevan video)
 // ==================================
 
-const tarjetasConLuz = document.querySelectorAll(".tech-card, .project-card");
+if (window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".tech-card").forEach(function (tarjeta) {
+        let pendiente = false;
+        let x = 0;
+        let y = 0;
 
-tarjetasConLuz.forEach(function (tarjeta) {
-    tarjeta.addEventListener("mousemove", function (evento) {
-        const limites = tarjeta.getBoundingClientRect();
-        tarjeta.style.setProperty("--mx", (evento.clientX - limites.left) + "px");
-        tarjeta.style.setProperty("--my", (evento.clientY - limites.top) + "px");
+        tarjeta.addEventListener("mousemove", function (evento) {
+            const limites = tarjeta.getBoundingClientRect();
+            x = evento.clientX - limites.left;
+            y = evento.clientY - limites.top;
+
+            if (!pendiente) {
+                pendiente = true;
+                requestAnimationFrame(function () {
+                    tarjeta.style.setProperty("--mx", x + "px");
+                    tarjeta.style.setProperty("--my", y + "px");
+                    pendiente = false;
+                });
+            }
+        });
     });
-});
+}
 
 // ==================================
 // VIDEOS: SE REPRODUCEN SOLO CUANDO SE VEN
@@ -151,7 +195,7 @@ if ("IntersectionObserver" in window) {
         entradas.forEach(function (entrada) {
             const video = entrada.target;
             if (entrada.isIntersecting) {
-                // play() devuelve una promesa; se ignora el error si el navegador bloquea el autoplay
+                // play() devuelve una promesa; se ignora el error si el navegador bloquea la reproducción
                 const promesa = video.play();
                 if (promesa !== undefined) {
                     promesa.catch(function () {});
@@ -181,8 +225,10 @@ pantallasMonitor.forEach(function (pantalla) {
     }
 
     // Se limita la proporción para que el monitor siempre se vea como un monitor real
+    // (si se ven franjas negras arriba y abajo, sube proporcionMaxima;
+    // si el monitor se ve demasiado alargado, bájala hacia 1.95)
     const proporcionMinima = 1.45;
-    const proporcionMaxima = 1.95;
+    const proporcionMaxima = 2.3;
 
     function ajustarProporcion(ancho, alto) {
         if (!ancho || !alto) {
@@ -218,9 +264,14 @@ const visorFoto = document.getElementById("visorFoto");
 const visorTexto = document.getElementById("visorTexto");
 const visorCerrar = document.getElementById("visorCerrar");
 
+// Guarda qué imagen abrió el visor para devolver el foco al cerrarlo
+let itemQueAbrioElVisor = null;
+
 function abrirVisor(item) {
     const imagen = item.querySelector("img");
     const titulo = item.querySelector("figcaption");
+
+    itemQueAbrioElVisor = item;
 
     visorFoto.src = imagen.src;
     visorFoto.alt = imagen.alt;
@@ -237,6 +288,12 @@ function cerrarVisor() {
     visorImagen.classList.remove("abierto");
     visorImagen.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+
+    // Devuelve el foco a la imagen de la galería (útil al navegar con teclado)
+    if (itemQueAbrioElVisor) {
+        itemQueAbrioElVisor.focus();
+        itemQueAbrioElVisor = null;
+    }
 }
 
 if (visorImagen) {
