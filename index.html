@@ -215,12 +215,12 @@
                 <div class="section-heading reveal">
                     <span>MI CAMINO</span>
                     <h2>Galería</h2>
-                    <p>Momentos de mi formación, reconocimientos y trabajo. Haz clic en la imagen central para verla en grande.</p>
+                    <p>Momentos de mi formación, reconocimientos y trabajo. Haz clic en una imagen para verla en grande.</p>
                 </div>
 
-                <div class="carrusel reveal" id="carruselGaleria" aria-roledescription="carrusel" aria-label="Galería de imágenes">
+                <div class="row g-4 justify-content-center">
 
-                    <div class="carrusel-slide">
+                    <div class="col-md-6 col-lg-4 reveal">
                         <figure class="galeria-item" tabindex="0" role="button" aria-label="Ampliar imagen: Bloque de Ingeniería de Sistemas">
                             <img src="img/bloque-ing-sistemas.jpeg" alt="Bloque de Ingeniería de Sistemas - UPN" loading="lazy">
                             <figcaption>
@@ -230,7 +230,7 @@
                         </figure>
                     </div>
 
-                    <div class="carrusel-slide">
+                    <div class="col-md-6 col-lg-4 reveal" style="--retraso: 0.15s;">
                         <figure class="galeria-item" tabindex="0" role="button" aria-label="Ampliar imagen: Aprendiendo y construyendo">
                             <img src="img/casco-puesto.jpg" alt="Ángel Caldas con casco puesto" loading="lazy">
                             <figcaption>
@@ -240,7 +240,7 @@
                         </figure>
                     </div>
 
-                    <div class="carrusel-slide">
+                    <div class="col-md-6 col-lg-4 reveal" style="--retraso: 0.3s;">
                         <figure class="galeria-item" tabindex="0" role="button" aria-label="Ampliar imagen: Reconocimiento a la innovación">
                             <img src="img/innovacion-reconocimiento.jpeg" alt="Reconocimiento por innovación - UPN" loading="lazy">
                             <figcaption>
@@ -250,12 +250,6 @@
                         </figure>
                     </div>
 
-                </div>
-
-                <div class="carrusel-controles">
-                    <button class="carrusel-flecha" id="carruselAnterior" aria-label="Imagen anterior">‹</button>
-                    <div class="carrusel-puntos" id="carruselPuntos"></div>
-                    <button class="carrusel-flecha" id="carruselSiguiente" aria-label="Imagen siguiente">›</button>
                 </div>
             </div>
         </section>
@@ -492,207 +486,247 @@
                     <p>Proyectos destacados con arquitectura Full Stack, bases de datos en la nube y despliegue real.</p>
                 </div>
 
-                <div class="row justify-content-center g-4">
+                <div class="row g-5">
 
-                    <!-- PROYECTO 01: CARPIFINANZAS -->
-                    <div class="col-md-10 col-lg-8 reveal">
+                    <!-- PROYECTO 01 -->
+                    <div class="col-12 reveal">
                         <article class="project-card">
-                            <div class="project-media mb-4">
-                                <video muted loop playsinline controls preload="metadata" data-reproducir-al-ver>
+                            <div class="row align-items-center g-4 g-xl-5">
+
+                                <div class="col-lg-5 order-2 order-lg-1">
+                                    <div class="project-number">01</div>
+                                    <h3>CarpiFinanzas — Asistente de Finanzas Personales</h3>
+                                <p>Chatbot en Telegram que permite registrar gastos cotidianos escribiendo mensajes naturales y los
+                                clasifica automáticamente en categorías gracias a inteligencia artificial. Pensado para tener
+                                el control del dinero de forma simple, directamente desde el celular.</p>
+                                <p><strong>Arquitectura y despliegue:</strong> Backend en <strong>Java con Spring Boot y Spring AI</strong>,
+                                modelo de IA a través de <strong>Groq</strong>, persistencia en <strong>PostgreSQL (Neon)</strong>
+                                y despliegue en la nube con <strong>Render</strong>.</p>
+                                    <div class="tech-mini-lista">
+                                    <span class="tech-mini" data-nombre="Java"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Spring Boot / Spring AI"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot / Spring AI" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="PostgreSQL (Neon)"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL (Neon)" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini tech-mini-texto" data-nombre="Groq (IA)">Groq</span>
+                                    <span class="tech-mini" data-nombre="Telegram Bot"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram Bot" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Render"><img src="https://cdn.simpleicons.org/render/46E3B7" alt="Render" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    </div>
+                                    <a href="https://github.com/angelcaldasdev/CarpiFinanzas" target="_blank" rel="noopener noreferrer" class="project-link">
+                                        Ver repositorio en GitHub →
+                                    </a>
+                                </div>
+
+                                <div class="col-lg-7 order-1 order-lg-2">
+                                    <div class="monitor">
+                                        <div class="monitor-pantalla">
+                                            <span class="monitor-camara"></span>
+                                            <div class="monitor-vidrio">
+                                                <video muted loop playsinline controls preload="metadata" data-reproducir-al-ver>
                                     <source src="img/carpifinanzas-demo.mp4" type="video/mp4">
                                     Tu navegador no soporta la reproducción de videos.
                                 </video>
-                            </div>
+                                            </div>
+                                        </div>
+                                        <div class="monitor-menton"><span class="monitor-led"></span></div>
+                                        <div class="monitor-cuello"></div>
+                                        <div class="monitor-base"></div>
+                                    </div>
+                                </div>
 
-                            <div class="project-number">01</div>
-                            <h3>CarpiFinanzas — Asistente de Finanzas Personales</h3>
-                            <p>
-                                Chatbot en Telegram que permite registrar gastos cotidianos escribiendo mensajes naturales y los
-                                clasifica automáticamente en categorías gracias a inteligencia artificial. Pensado para tener
-                                el control del dinero de forma simple, directamente desde el celular.
-                            </p>
-                            <p>
-                                <strong>Arquitectura y despliegue:</strong> Backend en <strong>Java con Spring Boot y Spring AI</strong>,
-                                modelo de IA a través de <strong>Groq</strong>, persistencia en <strong>PostgreSQL (Neon)</strong>
-                                y despliegue en la nube con <strong>Render</strong>.
-                            </p>
-
-                            <div class="project-tags">
-                                <span>Java</span>
-                                <span>Spring Boot</span>
-                                <span>Spring AI</span>
-                                <span>Groq</span>
-                                <span>PostgreSQL / Neon</span>
-                                <span>Telegram Bot</span>
-                                <span>Render</span>
-                            </div>
-
-                            <div class="mt-3">
-                                <a href="https://github.com/angelcaldasdev/CarpiFinanzas" target="_blank" rel="noopener noreferrer" class="project-link">
-                                    Ver repositorio en GitHub →
-                                </a>
                             </div>
                         </article>
                     </div>
 
-                    <!-- PROYECTO 02: MISHA LA GATA VIRAL -->
-                    <div class="col-md-10 col-lg-8 reveal">
+                    <!-- PROYECTO 02 -->
+                    <div class="col-12 reveal">
                         <article class="project-card">
-                            <div class="project-media mb-4">
-                                <video autoplay muted loop playsinline preload="metadata" data-reproducir-al-ver>
+                            <div class="row align-items-center g-4 g-xl-5">
+
+                                <div class="col-lg-5 order-2 order-lg-1">
+                                    <div class="project-number">02</div>
+                                    <h3>Misha la Gata Viral</h3>
+                                <p>Aplicación web completa concebida como ejercicio práctico y escalada a un entorno de producción real.
+                                Integra una tienda virtual interactiva con carrito de compras, sistema de autenticación de usuarios por
+                                tokens (JWT) y persistencia de pedidos.</p>
+                                <p><strong>Arquitectura Full Stack implementada:</strong> El frontend estático se aloja en
+                                <strong>GitHub Pages</strong>, el servidor de API REST con Node.js y Express corre en
+                                <strong>Render</strong>, y los datos se gestionan de forma segura en la nube mediante una base de datos SQLite en
+                                <strong>Turso</strong>, garantizando resiliencia frente a los reinicios del servidor en la nube.</p>
+                                    <div class="tech-mini-lista">
+                                    <span class="tech-mini" data-nombre="HTML5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="CSS3"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Node.js"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Express"><img class="icono-invertir" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Turso / SQLite"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="Turso / SQLite" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="JWT"><img src="https://cdn.simpleicons.org/jsonwebtokens/fb015b" alt="JWT" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Render"><img src="https://cdn.simpleicons.org/render/46E3B7" alt="Render" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    </div>
+                                    <a href="https://github.com/angelcaldasdev" target="_blank" rel="noopener noreferrer" class="project-link">
+                                        Ver repositorio en GitHub →
+                                    </a>
+                                </div>
+
+                                <div class="col-lg-7 order-1 order-lg-2">
+                                    <div class="monitor">
+                                        <div class="monitor-pantalla">
+                                            <span class="monitor-camara"></span>
+                                            <div class="monitor-vidrio">
+                                                <video autoplay muted loop playsinline preload="metadata" data-reproducir-al-ver>
                                     <source src="img/misha.mp4" type="video/mp4">
                                     Tu navegador no soporta la reproducción de videos.
                                 </video>
-                            </div>
+                                            </div>
+                                        </div>
+                                        <div class="monitor-menton"><span class="monitor-led"></span></div>
+                                        <div class="monitor-cuello"></div>
+                                        <div class="monitor-base"></div>
+                                    </div>
+                                </div>
 
-                            <div class="project-number">02</div>
-                            <h3>Misha la Gata Viral</h3>
-                            <p>
-                                Aplicación web completa concebida como ejercicio práctico y escalada a un entorno de producción real.
-                                Integra una tienda virtual interactiva con carrito de compras, sistema de autenticación de usuarios por
-                                tokens (JWT) y persistencia de pedidos.
-                            </p>
-                            <p>
-                                <strong>Arquitectura Full Stack implementada:</strong> El frontend estático se aloja en
-                                <strong>GitHub Pages</strong>, el servidor de API REST con Node.js y Express corre en
-                                <strong>Render</strong>, y los datos se gestionan de forma segura en la nube mediante una base de datos SQLite en
-                                <strong>Turso</strong>, garantizando resiliencia frente a los reinicios del servidor en la nube.
-                            </p>
-
-                            <div class="project-tags">
-                                <span>HTML5 / CSS3</span>
-                                <span>JavaScript (DOM)</span>
-                                <span>Node.js & Express</span>
-                                <span>Turso / SQLite</span>
-                                <span>JWT Auth</span>
-                                <span>Render</span>
-                            </div>
-
-                            <div class="mt-3">
-                                <a href="https://github.com/angelcaldasdev" target="_blank" rel="noopener noreferrer" class="project-link">
-                                    Ver repositorio en GitHub →
-                                </a>
                             </div>
                         </article>
                     </div>
 
-                    <!-- PROYECTO 03: ECOKIT UNIVERSITARIO -->
-                    <div class="col-md-10 col-lg-8 reveal">
+                    <!-- PROYECTO 03 -->
+                    <div class="col-12 reveal">
                         <article class="project-card">
-                            <div class="project-media mb-4">
-                                <video autoplay muted loop playsinline preload="metadata" data-reproducir-al-ver>
+                            <div class="row align-items-center g-4 g-xl-5">
+
+                                <div class="col-lg-5 order-2 order-lg-1">
+                                    <div class="project-number">03</div>
+                                    <h3>EcoKit Universitario</h3>
+                                <p>Proyecto universitario enfocado en la sostenibilidad: una propuesta web para transformar el campus
+                                con un kit ecológico (botella reutilizable, bolsa, cubiertos y guía de reciclaje) que invita a
+                                cuidar el medio ambiente. Incluye un diagnóstico socioambiental con datos y barras animadas,
+                                una calculadora de impacto, galería del kit con zoom y un formulario de registro de interesados.</p>
+                                <p><strong>Arquitectura Full Stack implementada:</strong> el frontend con navegación por secciones
+                                a pantalla completa y scroll continuo, el servidor de API REST con Node.js y Express corre en
+                                <strong>Render</strong>, y los correos registrados se almacenan de forma persistente en la nube
+                                mediante una base de datos SQLite en <strong>Turso</strong>.</p>
+                                    <div class="tech-mini-lista">
+                                    <span class="tech-mini" data-nombre="HTML5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="CSS3"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Node.js"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Express"><img class="icono-invertir" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Turso / SQLite"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="Turso / SQLite" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Render"><img src="https://cdn.simpleicons.org/render/46E3B7" alt="Render" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    </div>
+                                    <a href="https://github.com/angelcaldasdev" target="_blank" rel="noopener noreferrer" class="project-link">
+                                        Ver repositorio en GitHub →
+                                    </a>
+                                </div>
+
+                                <div class="col-lg-7 order-1 order-lg-2">
+                                    <div class="monitor">
+                                        <div class="monitor-pantalla">
+                                            <span class="monitor-camara"></span>
+                                            <div class="monitor-vidrio">
+                                                <video autoplay muted loop playsinline preload="metadata" data-reproducir-al-ver>
                                     <source src="img/ecokit.mp4" type="video/mp4">
                                     Tu navegador no soporta la reproducción de videos.
                                 </video>
-                            </div>
+                                            </div>
+                                        </div>
+                                        <div class="monitor-menton"><span class="monitor-led"></span></div>
+                                        <div class="monitor-cuello"></div>
+                                        <div class="monitor-base"></div>
+                                    </div>
+                                </div>
 
-                            <div class="project-number">03</div>
-                            <h3>EcoKit Universitario</h3>
-                            <p>
-                                Proyecto universitario enfocado en la sostenibilidad: una propuesta web para transformar el campus
-                                con un kit ecológico (botella reutilizable, bolsa, cubiertos y guía de reciclaje) que invita a
-                                cuidar el medio ambiente. Incluye un diagnóstico socioambiental con datos y barras animadas,
-                                una calculadora de impacto, galería del kit con zoom y un formulario de registro de interesados.
-                            </p>
-                            <p>
-                                <strong>Arquitectura Full Stack implementada:</strong> el frontend con navegación por secciones
-                                a pantalla completa y scroll continuo, el servidor de API REST con Node.js y Express corre en
-                                <strong>Render</strong>, y los correos registrados se almacenan de forma persistente en la nube
-                                mediante una base de datos SQLite en <strong>Turso</strong>.
-                            </p>
-
-                            <div class="project-tags">
-                                <span>HTML5 / CSS3</span>
-                                <span>JavaScript (DOM)</span>
-                                <span>Diseño responsive</span>
-                                <span>Node.js & Express</span>
-                                <span>Turso / SQLite</span>
-                                <span>Render</span>
-                            </div>
-
-                            <div class="mt-3">
-                                <a href="https://github.com/angelcaldasdev" target="_blank" rel="noopener noreferrer" class="project-link">
-                                    Ver repositorio en GitHub →
-                                </a>
                             </div>
                         </article>
                     </div>
 
-                    <!-- PROYECTO 04: AGENDA AIRBNB -->
-                    <div class="col-md-10 col-lg-8 reveal">
+                    <!-- PROYECTO 04 -->
+                    <div class="col-12 reveal">
                         <article class="project-card">
-                            <div class="project-media mb-4">
-                                <img src="img/interfaz-moderna-inicio.png"
-                                     alt="Interfaz de AgendaAirBNB - Sistema de Reservas en Java"
-                                     loading="lazy">
-                            </div>
+                            <div class="row align-items-center g-4 g-xl-5">
 
-                            <div class="project-number">04</div>
-                            <h3>AgendaAirBNB — Sistema de Reservas</h3>
-                            <p>
-                                Sistema integral de gestión de reservas hoteleras desarrollado en Java. Permite administrar el
+                                <div class="col-lg-5 order-2 order-lg-1">
+                                    <div class="project-number">04</div>
+                                    <h3>AgendaAirBNB — Sistema de Reservas</h3>
+                                <p>Sistema integral de gestión de reservas hoteleras desarrollado en Java. Permite administrar el
                                 registro de huéspedes, el control de disponibilidad de habitaciones y el seguimiento de estadías,
                                 ofreciendo tanto una interfaz gráfica intuitiva en <strong>Java Swing</strong> como una versión
-                                operativa por consola.
-                            </p>
-                            <p>
-                                <strong>Arquitectura y persistencia:</strong> Construido bajo principios de Programación Orientada a Objetos
+                                operativa por consola.</p>
+                                <p><strong>Arquitectura y persistencia:</strong> Construido bajo principios de Programación Orientada a Objetos
                                 en <strong>Apache NetBeans</strong>, con almacenamiento relacional persistente en <strong>MySQL</strong>
-                                y control de versiones gestionado con Git y GitHub.
-                            </p>
+                                y control de versiones gestionado con Git y GitHub.</p>
+                                    <div class="tech-mini-lista">
+                                    <span class="tech-mini" data-nombre="Java / Swing"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java / Swing" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="MySQL"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="NetBeans"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netbeans/netbeans-original.svg" alt="NetBeans" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Git"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="GitHub"><img class="icono-invertir" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    </div>
+                                    <a href="https://github.com/angelcaldasdev/AgendaAirBNB" target="_blank" rel="noopener noreferrer" class="project-link">
+                                        Ver repositorio en GitHub →
+                                    </a>
+                                </div>
 
-                            <div class="project-tags">
-                                <span>Java</span>
-                                <span>Java Swing</span>
-                                <span>MySQL</span>
-                                <span>POO</span>
-                                <span>NetBeans</span>
-                                <span>Git & GitHub</span>
-                            </div>
+                                <div class="col-lg-7 order-1 order-lg-2">
+                                    <div class="monitor">
+                                        <div class="monitor-pantalla">
+                                            <span class="monitor-camara"></span>
+                                            <div class="monitor-vidrio">
+                                                <img src="img/interfaz-moderna-inicio.png"
+                                     alt="Interfaz de AgendaAirBNB - Sistema de Reservas en Java"
+                                     loading="lazy">
+                                            </div>
+                                        </div>
+                                        <div class="monitor-menton"><span class="monitor-led"></span></div>
+                                        <div class="monitor-cuello"></div>
+                                        <div class="monitor-base"></div>
+                                    </div>
+                                </div>
 
-                            <div class="mt-3">
-                                <a href="https://github.com/angelcaldasdev/AgendaAirBNB" target="_blank" rel="noopener noreferrer" class="project-link">
-                                    Ver repositorio en GitHub →
-                                </a>
                             </div>
                         </article>
                     </div>
 
-                    <!-- PROYECTO 05: SISTEMA ESSALUD -->
-                    <div class="col-md-10 col-lg-8 reveal">
+                    <!-- PROYECTO 05 -->
+                    <div class="col-12 reveal">
                         <article class="project-card">
-                            <div class="project-media mb-4">
-                                <img src="img/sistema-essalud.png"
+                            <div class="row align-items-center g-4 g-xl-5">
+
+                                <div class="col-lg-5 order-2 order-lg-1">
+                                    <div class="project-number">05</div>
+                                    <h3>SistemaEsSalud — Gestión Médica</h3>
+                                <p>Aplicación de escritorio orientada a la administración hospitalaria, diseñada para gestionar el
+                                registro de pacientes, la programación de citas médicas y el historial de consultas de manera
+                                ágil y organizada mediante una interfaz gráfica en <strong>Java Swing</strong>.</p>
+                                <p><strong>Arquitectura y persistencia:</strong> Desarrollado en <strong>Apache NetBeans</strong> bajo una
+                                estructura modular por capas que separa la lógica de negocio de la presentación, utilizando archivos
+                                <strong>JSON</strong> para la serialización y persistencia local de los registros.</p>
+                                    <div class="tech-mini-lista">
+                                    <span class="tech-mini" data-nombre="Java / Swing"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java / Swing" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini tech-mini-texto" data-nombre="JSON">JSON</span>
+                                    <span class="tech-mini" data-nombre="NetBeans"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netbeans/netbeans-original.svg" alt="NetBeans" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="Git"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    <span class="tech-mini" data-nombre="GitHub"><img class="icono-invertir" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))"></span>
+                                    </div>
+                                    <a href="https://github.com/angelcaldasdev/SistemaEsSalud" target="_blank" rel="noopener noreferrer" class="project-link">
+                                        Ver repositorio en GitHub →
+                                    </a>
+                                </div>
+
+                                <div class="col-lg-7 order-1 order-lg-2">
+                                    <div class="monitor">
+                                        <div class="monitor-pantalla">
+                                            <span class="monitor-camara"></span>
+                                            <div class="monitor-vidrio">
+                                                <img src="img/sistema-essalud.png"
                                      alt="Interfaz de SistemaEsSalud - Gestión Médica en Java"
                                      loading="lazy">
-                            </div>
+                                            </div>
+                                        </div>
+                                        <div class="monitor-menton"><span class="monitor-led"></span></div>
+                                        <div class="monitor-cuello"></div>
+                                        <div class="monitor-base"></div>
+                                    </div>
+                                </div>
 
-                            <div class="project-number">05</div>
-                            <h3>SistemaEsSalud — Gestión Médica</h3>
-                            <p>
-                                Aplicación de escritorio orientada a la administración hospitalaria, diseñada para gestionar el
-                                registro de pacientes, la programación de citas médicas y el historial de consultas de manera
-                                ágil y organizada mediante una interfaz gráfica en <strong>Java Swing</strong>.
-                            </p>
-                            <p>
-                                <strong>Arquitectura y persistencia:</strong> Desarrollado en <strong>Apache NetBeans</strong> bajo una
-                                estructura modular por capas que separa la lógica de negocio de la presentación, utilizando archivos
-                                <strong>JSON</strong> para la serialización y persistencia local de los registros.
-                            </p>
-
-                            <div class="project-tags">
-                                <span>Java</span>
-                                <span>Java Swing</span>
-                                <span>Arquitectura por capas</span>
-                                <span>JSON</span>
-                                <span>NetBeans</span>
-                                <span>Git & GitHub</span>
-                            </div>
-
-                            <div class="mt-3">
-                                <a href="https://github.com/angelcaldasdev/SistemaEsSalud" target="_blank" rel="noopener noreferrer" class="project-link">
-                                    Ver repositorio en GitHub →
-                                </a>
                             </div>
                         </article>
                     </div>
@@ -738,10 +772,6 @@
 
                 </div>
 
-                <p class="mt-4 contact-correo reveal" style="--retraso: 0.3s;">
-                    También puedes escribirme a: <strong>acaldaso05@gmail.com</strong>
-                </p>
-
             </div>
         </section>
 
@@ -753,9 +783,6 @@
             <p>
                 © <span id="currentYear"></span>
                 <strong>Ángel Caldas Ocmin</strong> · Full Stack Developer
-            </p>
-            <p class="footer-detalle">
-                Diseñado y programado a mano con HTML, CSS y JavaScript
             </p>
         </div>
     </footer>

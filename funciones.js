@@ -215,142 +215,23 @@ if (visorImagen) {
 }
 
 // ==================================
-// GALERÍA: CARRUSEL AUTOMÁTICO
+// GALERÍA: ABRIR IMAGEN AL HACER CLIC
 // ==================================
 
-const carruselGaleria = document.getElementById("carruselGaleria");
+const itemsGaleria = document.querySelectorAll(".galeria-item");
 
-if (carruselGaleria) {
-    const diapositivas = Array.from(carruselGaleria.querySelectorAll(".carrusel-slide"));
-    const contenedorPuntos = document.getElementById("carruselPuntos");
-    const botonAnterior = document.getElementById("carruselAnterior");
-    const botonSiguiente = document.getElementById("carruselSiguiente");
-    const totalDiapositivas = diapositivas.length;
-    const tiempoEntreCambios = 4000; // 4 segundos
-
-    // Si la persona prefiere menos movimiento, no se avanza sola
-    const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    let indiceActual = 0;
-    let temporizador = null;
-    let pausadoPorUsuario = false;
-
-    // Se crean los puntos indicadores
-    const puntos = diapositivas.map(function (_, indice) {
-        const punto = document.createElement("button");
-        punto.className = "carrusel-punto";
-        punto.setAttribute("aria-label", "Ir a la imagen " + (indice + 1));
-        punto.addEventListener("click", function () {
-            irADiapositiva(indice);
-            reiniciarAutomatico();
-        });
-        contenedorPuntos.appendChild(punto);
-        return punto;
+itemsGaleria.forEach(function (item) {
+    item.addEventListener("click", function () {
+        abrirVisor(item);
     });
 
-    // Calcula qué diapositiva queda al centro, a la izquierda y a la derecha
-    function mostrarDiapositiva(indice) {
-        indiceActual = (indice + totalDiapositivas) % totalDiapositivas;
-        const indiceAnterior = (indiceActual - 1 + totalDiapositivas) % totalDiapositivas;
-        const indiceSiguiente = (indiceActual + 1) % totalDiapositivas;
-
-        diapositivas.forEach(function (diapositiva, posicion) {
-            diapositiva.classList.remove("activa", "previa", "siguiente");
-            if (posicion === indiceActual) {
-                diapositiva.classList.add("activa");
-            } else if (posicion === indiceAnterior) {
-                diapositiva.classList.add("previa");
-            } else if (posicion === indiceSiguiente) {
-                diapositiva.classList.add("siguiente");
-            }
-        });
-
-        puntos.forEach(function (punto, posicion) {
-            punto.classList.toggle("activo", posicion === indiceActual);
-        });
-    }
-
-    function irADiapositiva(indice) {
-        mostrarDiapositiva(indice);
-    }
-
-    function iniciarAutomatico() {
-        if (prefiereMenosMovimiento || temporizador) {
-            return;
+    // Permite abrir con teclado (Enter o barra espaciadora)
+    item.addEventListener("keydown", function (evento) {
+        if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            abrirVisor(item);
         }
-        temporizador = setInterval(function () {
-            const visorAbierto = visorImagen && visorImagen.classList.contains("abierto");
-            if (!pausadoPorUsuario && !visorAbierto && !document.hidden) {
-                mostrarDiapositiva(indiceActual + 1);
-            }
-        }, tiempoEntreCambios);
-    }
-
-    function detenerAutomatico() {
-        clearInterval(temporizador);
-        temporizador = null;
-    }
-
-    function reiniciarAutomatico() {
-        detenerAutomatico();
-        iniciarAutomatico();
-    }
-
-    botonAnterior.addEventListener("click", function () {
-        mostrarDiapositiva(indiceActual - 1);
-        reiniciarAutomatico();
     });
-
-    botonSiguiente.addEventListener("click", function () {
-        mostrarDiapositiva(indiceActual + 1);
-        reiniciarAutomatico();
-    });
-
-    // Clic en una imagen: si es la central se amplía; si es lateral pasa al centro
-    diapositivas.forEach(function (diapositiva, indice) {
-        const item = diapositiva.querySelector(".galeria-item");
-
-        function activarItem() {
-            if (indice === indiceActual) {
-                abrirVisor(item);
-            } else {
-                mostrarDiapositiva(indice);
-                reiniciarAutomatico();
-            }
-        }
-
-        item.addEventListener("click", activarItem);
-        item.addEventListener("keydown", function (evento) {
-            if (evento.key === "Enter" || evento.key === " ") {
-                evento.preventDefault();
-                activarItem();
-            }
-        });
-    });
-
-    // Se pausa mientras el cursor o el teclado están sobre el carrusel
-    carruselGaleria.addEventListener("mouseenter", function () { pausadoPorUsuario = true; });
-    carruselGaleria.addEventListener("mouseleave", function () { pausadoPorUsuario = false; });
-    carruselGaleria.addEventListener("focusin", function () { pausadoPorUsuario = true; });
-    carruselGaleria.addEventListener("focusout", function () { pausadoPorUsuario = false; });
-
-    // Deslizar con el dedo en celulares
-    let inicioToqueX = 0;
-
-    carruselGaleria.addEventListener("touchstart", function (evento) {
-        inicioToqueX = evento.changedTouches[0].clientX;
-    }, { passive: true });
-
-    carruselGaleria.addEventListener("touchend", function (evento) {
-        const diferencia = evento.changedTouches[0].clientX - inicioToqueX;
-        if (Math.abs(diferencia) > 40) {
-            mostrarDiapositiva(diferencia < 0 ? indiceActual + 1 : indiceActual - 1);
-            reiniciarAutomatico();
-        }
-    }, { passive: true });
-
-    mostrarDiapositiva(0);
-    iniciarAutomatico();
-}
+});
 
 console.log("Portafolio de Ángel Caldas cargado correctamente.");

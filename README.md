@@ -20,6 +20,7 @@ Mi objetivo es desarrollar soluciones digitales que aporten valor, crecer profes
 - 🎞️ Animaciones de aparición al hacer scroll, barra de progreso de lectura y navbar que se compacta.
 - 🧭 Menú con resaltado automático de la sección que se está viendo.
 - 🖼️ Galería de imágenes con visor ampliado (cierra con clic, botón o tecla `Esc`).
+- 🖥️ Proyectos presentados en un monitor realista, con su descripción y los iconos de las tecnologías usadas.
 - 🛠️ Iconos de tecnologías grandes, con efectos al pasar el cursor.
 - 🎬 Videos de proyectos que se reproducen solo cuando están visibles, para ahorrar datos.
 - 📄 Botón **Ver CV** para abrir mi currículum en PDF.
