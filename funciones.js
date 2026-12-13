@@ -168,6 +168,48 @@ if ("IntersectionObserver" in window) {
 }
 
 // ==================================
+// MONITORES: LA PANTALLA SE ADAPTA AL VIDEO O IMAGEN
+// (así nada se ve cortado)
+// ==================================
+
+const pantallasMonitor = document.querySelectorAll(".monitor-vidrio");
+
+pantallasMonitor.forEach(function (pantalla) {
+    const contenido = pantalla.querySelector("video, img");
+    if (!contenido) {
+        return;
+    }
+
+    // Se limita la proporción para que el monitor siempre se vea como un monitor real
+    const proporcionMinima = 1.45;
+    const proporcionMaxima = 1.95;
+
+    function ajustarProporcion(ancho, alto) {
+        if (!ancho || !alto) {
+            return;
+        }
+        const proporcion = Math.min(Math.max(ancho / alto, proporcionMinima), proporcionMaxima);
+        pantalla.style.aspectRatio = proporcion;
+    }
+
+    if (contenido.tagName === "VIDEO") {
+        if (contenido.readyState >= 1) {
+            ajustarProporcion(contenido.videoWidth, contenido.videoHeight);
+        }
+        contenido.addEventListener("loadedmetadata", function () {
+            ajustarProporcion(contenido.videoWidth, contenido.videoHeight);
+        });
+    } else {
+        if (contenido.complete && contenido.naturalWidth) {
+            ajustarProporcion(contenido.naturalWidth, contenido.naturalHeight);
+        }
+        contenido.addEventListener("load", function () {
+            ajustarProporcion(contenido.naturalWidth, contenido.naturalHeight);
+        });
+    }
+});
+
+// ==================================
 // GALERÍA: VISOR DE IMÁGENES AMPLIADAS
 // ==================================
 

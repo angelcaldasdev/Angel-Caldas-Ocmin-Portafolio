@@ -879,7 +879,7 @@ button:focus-visible {
 /* Vidrio de la pantalla: aquí va el video o la imagen */
 .monitor-vidrio {
     position: relative;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9; /* valor inicial; el JS lo ajusta a cada video o imagen */
     overflow: hidden;
     border-radius: 4px;
     background: #000;
@@ -891,16 +891,9 @@ button:focus-visible {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: top center;
-}
-
-.monitor-vidrio img {
-    transition: transform 0.8s var(--curva-suave);
-}
-
-.project-card:hover .monitor-vidrio img {
-    transform: scale(1.04);
+    object-fit: contain; /* nunca se recorta el contenido */
+    object-position: center;
+    background: #000;
 }
 
 /* Reflejo diagonal sobre el vidrio */
