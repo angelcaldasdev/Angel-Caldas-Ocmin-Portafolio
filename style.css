@@ -277,8 +277,15 @@ dialog img { max-height: 88vh; border-radius: 12px; cursor: zoom-out; }
 .redes a:hover { border-color: var(--primario); background: rgba(255, 255, 255, 0.07); }
 .redes svg { width: 28px; height: 28px; }
 
-.pie { padding: 28px 0; background: #050914; border-top: 1px solid var(--borde); color: var(--gris); font-size: 14px; text-align: center; }
-.pie strong { color: var(--blanco); }
+/* ---------- Pie de página con sello ArcoDev ---------- */
+.pie { padding: 28px 0; background: #050914; border-top: 1px solid var(--borde); color: var(--gris); font-size: 14px; }
+/* Texto a la izquierda y sello a la derecha */
+.pie-fila { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
+.sello-arcodev { color: var(--primario); font-weight: 800; }
+/* Evita que el botón de WhatsApp tape el sello */
+@media (max-width: 1280px) { .pie { padding-bottom: 96px; } }
+/* En celular, todo centrado */
+@media (max-width: 600px) { .pie-fila { justify-content: center; text-align: center; } }
 
 /* ---------- Botones flotantes ---------- */
 .boton-whatsapp {
