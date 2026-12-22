@@ -282,10 +282,10 @@ dialog img { max-height: 88vh; border-radius: 12px; cursor: zoom-out; }
 /* Texto a la izquierda y sello a la derecha */
 .pie-fila { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
 .sello-arcodev { color: var(--primario); font-weight: 800; }
-/* Evita que el botón de WhatsApp tape el sello */
-@media (max-width: 1280px) { .pie { padding-bottom: 96px; } }
+/* Deja sitio a la derecha para que WhatsApp no tape el sello (la fila no crece) */
+@media (min-width: 601px) and (max-width: 1280px) { .pie-fila { padding-right: 70px; } }
 /* En celular, todo centrado */
-@media (max-width: 600px) { .pie-fila { justify-content: center; text-align: center; } }
+@media (max-width: 600px) { .pie { padding-bottom: 96px; } .pie-fila { justify-content: center; text-align: center; } }
 
 /* ---------- Botones flotantes ---------- */
 .boton-whatsapp {
